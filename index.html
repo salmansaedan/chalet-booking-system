@@ -1,0 +1,282 @@
+     1	<!DOCTYPE html>
+     2	<html lang="ar" dir="rtl">
+     3	<head>
+     4	    <meta charset="UTF-8">
+     5	    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     6	    <title>نظام حجز شاليه النساء - مزرعة العمارية</title>
+     7	    <script src="https://cdn.tailwindcss.com"></script>
+     8	    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+     9	    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    10	    <style>
+    11	        body {
+    12	            font-family: 'Tajawal', sans-serif;
+    13	        }
+    14	        .gradient-bg {
+    15	            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    16	        }
+    17	        .card-hover {
+    18	            transition: all 0.3s ease;
+    19	        }
+    20	        .card-hover:hover {
+    21	            transform: translateY(-5px);
+    22	            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    23	        }
+    24	        .booking-calendar {
+    25	            display: grid;
+    26	            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    27	            gap: 1.5rem;
+    28	        }
+    29	        .success-animation {
+    30	            animation: successPulse 0.6s ease-in-out;
+    31	        }
+    32	        @keyframes successPulse {
+    33	            0%, 100% { transform: scale(1); }
+    34	            50% { transform: scale(1.05); }
+    35	        }
+    36	    </style>
+    37	</head>
+    38	<body class="bg-gray-50">
+    39	    
+    40	    <!-- Header -->
+    41	    <header class="gradient-bg text-white shadow-xl">
+    42	        <div class="container mx-auto px-4 py-6">
+    43	            <div class="flex items-center justify-between">
+    44	                <div class="flex items-center gap-4">
+    45	                    <i class="fas fa-home text-4xl"></i>
+    46	                    <div>
+    47	                        <h1 class="text-3xl font-bold">شاليه النساء</h1>
+    48	                        <p class="text-purple-200 text-sm">مزرعة العمارية</p>
+    49	                    </div>
+    50	                </div>
+    51	                <div class="flex gap-3">
+    52	                    <button onclick="showReportsModal()" class="bg-white/20 hover:bg-white/30 px-4 py-2 rounded-lg transition">
+    53	                        <i class="fas fa-chart-bar ml-2"></i>التقارير
+    54	                    </button>
+    55	                </div>
+    56	            </div>
+    57	        </div>
+    58	    </header>
+    59	
+    60	    <!-- Main Content -->
+    61	    <main class="container mx-auto px-4 py-8">
+    62	        
+    63	        <!-- Statistics Cards -->
+    64	        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+    65	            <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+    66	                <div class="flex items-center justify-between">
+    67	                    <div>
+    68	                        <p class="text-gray-500 text-sm mb-1">عدد الإخوة</p>
+    69	                        <h3 class="text-3xl font-bold text-purple-600">7</h3>
+    70	                    </div>
+    71	                    <div class="bg-purple-100 p-4 rounded-full">
+    72	                        <i class="fas fa-users text-purple-600 text-2xl"></i>
+    73	                    </div>
+    74	                </div>
+    75	            </div>
+    76	            
+    77	            <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+    78	                <div class="flex items-center justify-between">
+    79	                    <div>
+    80	                        <p class="text-gray-500 text-sm mb-1">الحجوزات القادمة</p>
+    81	                        <h3 class="text-3xl font-bold text-blue-600" id="upcomingCount">0</h3>
+    82	                    </div>
+    83	                    <div class="bg-blue-100 p-4 rounded-full">
+    84	                        <i class="fas fa-calendar-check text-blue-600 text-2xl"></i>
+    85	                    </div>
+    86	                </div>
+    87	            </div>
+    88	            
+    89	            <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+    90	                <div class="flex items-center justify-between">
+    91	                    <div>
+    92	                        <p class="text-gray-500 text-sm mb-1">حجوزات هذا الشهر</p>
+    93	                        <h3 class="text-3xl font-bold text-green-600" id="monthCount">0</h3>
+    94	                    </div>
+    95	                    <div class="bg-green-100 p-4 rounded-full">
+    96	                        <i class="fas fa-calendar-day text-green-600 text-2xl"></i>
+    97	                    </div>
+    98	                </div>
+    99	            </div>
+   100	            
+   101	            <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+   102	                <div class="flex items-center justify-between">
+   103	                    <div>
+   104	                        <p class="text-gray-500 text-sm mb-1">التنازلات</p>
+   105	                        <h3 class="text-3xl font-bold text-orange-600" id="transferCount">0</h3>
+   106	                    </div>
+   107	                    <div class="bg-orange-100 p-4 rounded-full">
+   108	                        <i class="fas fa-exchange-alt text-orange-600 text-2xl"></i>
+   109	                    </div>
+   110	                </div>
+   111	            </div>
+   112	        </div>
+   113	
+   114	        <!-- Action Buttons -->
+   115	        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+   116	            <button onclick="showBookingModal()" class="bg-gradient-to-r from-purple-600 to-blue-600 text-white py-4 px-6 rounded-xl shadow-lg hover:shadow-xl transition card-hover">
+   117	                <i class="fas fa-plus-circle text-2xl mb-2"></i>
+   118	                <div class="font-bold text-lg">حجز جديد</div>
+   119	            </button>
+   120	            
+   121	            <button onclick="showTransferModal()" class="bg-gradient-to-r from-orange-500 to-pink-500 text-white py-4 px-6 rounded-xl shadow-lg hover:shadow-xl transition card-hover">
+   122	                <i class="fas fa-handshake text-2xl mb-2"></i>
+   123	                <div class="font-bold text-lg">التنازل عن حجز</div>
+   124	            </button>
+   125	            
+   126	            <button onclick="showAllBookings()" class="bg-gradient-to-r from-green-500 to-teal-500 text-white py-4 px-6 rounded-xl shadow-lg hover:shadow-xl transition card-hover">
+   127	                <i class="fas fa-list text-2xl mb-2"></i>
+   128	                <div class="font-bold text-lg">جميع الحجوزات</div>
+   129	            </button>
+   130	        </div>
+   131	
+   132	        <!-- Next Fridays Section -->
+   133	        <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
+   134	            <div class="flex items-center justify-between mb-6">
+   135	                <h2 class="text-2xl font-bold text-gray-800">
+   136	                    <i class="fas fa-calendar-week text-purple-600 ml-2"></i>
+   137	                    أيام الجمعة القادمة (14 أسبوع)
+   138	                </h2>
+   139	                <button onclick="loadNextFridays()" class="bg-purple-100 text-purple-600 px-4 py-2 rounded-lg hover:bg-purple-200 transition">
+   140	                    <i class="fas fa-sync-alt ml-2"></i>تحديث
+   141	                </button>
+   142	            </div>
+   143	            <div id="fridaysContainer" class="booking-calendar">
+   144	                <!-- Will be populated by JavaScript -->
+   145	            </div>
+   146	        </div>
+   147	
+   148	    </main>
+   149	
+   150	    <!-- Booking Modal -->
+   151	    <div id="bookingModal" class="fixed inset-0 bg-black/50 hidden z-50 p-4" style="display: none; align-items: center; justify-content: center;">
+   152	        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-8 transform transition-all">
+   153	            <div class="flex items-center justify-between mb-6">
+   154	                <h3 class="text-2xl font-bold text-gray-800">حجز جديد</h3>
+   155	                <button onclick="closeBookingModal()" class="text-gray-400 hover:text-gray-600">
+   156	                    <i class="fas fa-times text-2xl"></i>
+   157	                </button>
+   158	            </div>
+   159	            
+   160	            <form id="bookingForm" class="space-y-5">
+   161	                <div>
+   162	                    <label class="block text-gray-700 font-semibold mb-2">الأخ</label>
+   163	                    <select id="brotherSelect" required class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-purple-500 focus:outline-none">
+   164	                        <option value="">اختر الأخ...</option>
+   165	                    </select>
+   166	                </div>
+   167	                
+   168	                <div>
+   169	                    <label class="block text-gray-700 font-semibold mb-2">يوم الجمعة</label>
+   170	                    <select id="fridaySelect" required class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-purple-500 focus:outline-none">
+   171	                        <option value="">اختر التاريخ...</option>
+   172	                    </select>
+   173	                </div>
+   174	                
+   175	                <div>
+   176	                    <label class="block text-gray-700 font-semibold mb-2">ملاحظات (اختياري)</label>
+   177	                    <textarea id="bookingNotes" rows="3" class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-purple-500 focus:outline-none" placeholder="أي ملاحظات إضافية..."></textarea>
+   178	                </div>
+   179	                
+   180	                <button type="submit" class="w-full bg-gradient-to-r from-purple-600 to-blue-600 text-white py-3 rounded-lg font-bold hover:shadow-lg transition">
+   181	                    <i class="fas fa-check ml-2"></i>تأكيد الحجز
+   182	                </button>
+   183	            </form>
+   184	        </div>
+   185	    </div>
+   186	
+   187	    <!-- Transfer Modal -->
+   188	    <div id="transferModal" class="fixed inset-0 bg-black/50 hidden z-50 p-4" style="display: none; align-items: center; justify-content: center;">
+   189	        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-8 transform transition-all">
+   190	            <div class="flex items-center justify-between mb-6">
+   191	                <h3 class="text-2xl font-bold text-gray-800">التنازل عن حجز</h3>
+   192	                <button onclick="closeTransferModal()" class="text-gray-400 hover:text-gray-600">
+   193	                    <i class="fas fa-times text-2xl"></i>
+   194	                </button>
+   195	            </div>
+   196	            
+   197	            <form id="transferForm" class="space-y-5">
+   198	                <div>
+   199	                    <label class="block text-gray-700 font-semibold mb-2">المتنازل (صاحب الحجز الأصلي)</label>
+   200	                    <select id="fromBrotherSelect" required class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-orange-500 focus:outline-none">
+   201	                        <option value="">اختر الأخ...</option>
+   202	                    </select>
+   203	                </div>
+   204	                
+   205	                <div>
+   206	                    <label class="block text-gray-700 font-semibold mb-2">الحجز المراد التنازل عنه</label>
+   207	                    <select id="bookingToTransferSelect" required class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-orange-500 focus:outline-none">
+   208	                        <option value="">اختر الحجز...</option>
+   209	                    </select>
+   210	                </div>
+   211	                
+   212	                <div>
+   213	                    <label class="block text-gray-700 font-semibold mb-2">المتنازل له</label>
+   214	                    <select id="toBrotherSelect" required class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-orange-500 focus:outline-none">
+   215	                        <option value="">اختر الأخ...</option>
+   216	                    </select>
+   217	                </div>
+   218	                
+   219	                <div>
+   220	                    <label class="block text-gray-700 font-semibold mb-2">سبب التنازل</label>
+   221	                    <textarea id="transferReason" rows="3" required class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-orange-500 focus:outline-none" placeholder="اذكر سبب التنازل..."></textarea>
+   222	                </div>
+   223	                
+   224	                <button type="submit" class="w-full bg-gradient-to-r from-orange-500 to-pink-500 text-white py-3 rounded-lg font-bold hover:shadow-lg transition">
+   225	                    <i class="fas fa-handshake ml-2"></i>تأكيد التنازل
+   226	                </button>
+   227	            </form>
+   228	        </div>
+   229	    </div>
+   230	
+   231	    <!-- Reports Modal -->
+   232	    <div id="reportsModal" class="fixed inset-0 bg-black/50 hidden z-50 p-4" style="display: none; align-items: center; justify-content: center;">
+   233	        <div class="bg-white rounded-2xl shadow-2xl max-w-4xl w-full p-8 transform transition-all max-h-[90vh] overflow-y-auto">
+   234	            <div class="flex items-center justify-between mb-6">
+   235	                <h3 class="text-2xl font-bold text-gray-800">
+   236	                    <i class="fas fa-chart-bar text-purple-600 ml-2"></i>
+   237	                    التقارير الشهرية
+   238	                </h3>
+   239	                <button onclick="closeReportsModal()" class="text-gray-400 hover:text-gray-600">
+   240	                    <i class="fas fa-times text-2xl"></i>
+   241	                </button>
+   242	            </div>
+   243	            
+   244	            <div class="mb-6">
+   245	                <label class="block text-gray-700 font-semibold mb-2">اختر الشهر</label>
+   246	                <div class="flex gap-3">
+   247	                    <input type="month" id="reportMonth" class="flex-1 px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-purple-500 focus:outline-none">
+   248	                    <button onclick="generateReport()" class="bg-purple-600 text-white px-6 py-3 rounded-lg hover:bg-purple-700 transition">
+   249	                        <i class="fas fa-sync-alt ml-2"></i>عرض
+   250	                    </button>
+   251	                </div>
+   252	            </div>
+   253	            
+   254	            <div id="reportContent" class="space-y-6">
+   255	                <!-- Will be populated by JavaScript -->
+   256	            </div>
+   257	        </div>
+   258	    </div>
+   259	
+   260	    <!-- All Bookings Modal -->
+   261	    <div id="allBookingsModal" class="fixed inset-0 bg-black/50 hidden z-50 p-4" style="display: none; align-items: center; justify-content: center;">
+   262	        <div class="bg-white rounded-2xl shadow-2xl max-w-5xl w-full p-8 transform transition-all max-h-[90vh] overflow-y-auto">
+   263	            <div class="flex items-center justify-between mb-6">
+   264	                <h3 class="text-2xl font-bold text-gray-800">
+   265	                    <i class="fas fa-list text-green-600 ml-2"></i>
+   266	                    جميع الحجوزات
+   267	                </h3>
+   268	                <button onclick="closeAllBookingsModal()" class="text-gray-400 hover:text-gray-600">
+   269	                    <i class="fas fa-times text-2xl"></i>
+   270	                </button>
+   271	            </div>
+   272	            
+   273	            <div id="allBookingsContent" class="space-y-4">
+   274	                <!-- Will be populated by JavaScript -->
+   275	            </div>
+   276	        </div>
+   277	    </div>
+   278	
+   279	    <script src="js/app.js"></script>
+   280	</body>
+   281	</html>
+   282	
